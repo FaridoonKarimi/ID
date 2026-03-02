@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>سیستم جستجوی آیدی محصلین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .id-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+        
+        .copy-btn {
+            background: rgba(255,255,255,0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+            flex-shrink: 0;
+        }
+        
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.5);
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+            border-color: #10b981;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .shake {
+            animation: shake 0.4s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        
+        /* Mobile optimizations */
+        input, button {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+        
+        input::placeholder {
+            color: #9ca3af;
+            text-align: right;
+        }
+        
+        /* iPhone notch support */
+        .safe-area {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        
+        /* Prevent text selection */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Smooth scrolling */
+        .smooth-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* iOS input styling fix */
+        input[type="text"] {
+            -webkit-border-radius: 12px;
+            border-radius: 12px;
+        }
+        
+        /* Prevent horizontal scroll */
+        .container-mobile {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="safe-area">
+    <div class="container-mobile min-h-screen flex items-center justify-center p-3 sm:p-4 md:p-6">
+        <div class="w-full max-w-sm sm:max-w-md md:max-w-lg">
+            
+            <!-- Header -->
+            <div class="text-center mb-4 sm:mb-6 md:mb-8 text-white px-2">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/20 rounded-full mx-auto mb-3 flex items-center justify-center backdrop-blur-sm no-select">
+                    <i class="fas fa-id-card text-2xl sm:text-4xl"></i>
+                </div>
+                <h1 class="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2 leading-tight">
+                    جستجوی آیدی محصل
+                </h1>
+                <p class="text-xs sm:text-sm md:text-base opacity-90">سمستر اول - سال تحصیلی ۱۴۰۳</p>
+            </div>
+
+            <!-- Main Card -->
+            <div class="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl">
+                
+                <!-- Search Form -->
+                <div class="space-y-3 sm:space-y-4">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 sm:mb-2 text-right text-sm sm:text-base">نام</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            placeholder=" " 
+                            class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none text-base sm:text-lg text-right bg-white"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                        >
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-1 sm:mb-2 text-right text-sm sm:text-base">تخلص</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            placeholder=" " 
+                            class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none text-base sm:text-lg text-right bg-white"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                        >
+                    </div>
+
+                    <button 
+                        onclick="searchStudent()" 
+                        class="btn-primary w-full text-white py-2.5 sm:py-3 rounded-lg sm:rounded-xl font-bold text-base sm:text-lg mt-2 sm:mt-4 flex items-center justify-center gap-2 no-select"
+                    >
+                        <i class="fas fa-search"></i>
+                        <span>جستجوی آیدی</span>
+                    </button>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="mt-4 sm:mt-6 hidden">
+                    <div class="border-t-2 border-gray-100 pt-3 sm:pt-4">
+                        <p class="text-gray-600 text-center mb-2 sm:mb-3 text-sm sm:text-base">آیدی شما:</p>
+                        
+                        <!-- ID Display with Copy Button -->
+                        <div class="id-display text-white rounded-lg sm:rounded-xl p-3 sm:p-4 mb-2 sm:mb-3 flex items-center justify-between gap-2">
+                            <span id="studentId" class="text-xl sm:text-2xl md:text-3xl font-bold flex-1 text-center break-all"></span>
+                            <button 
+                                onclick="copyId()" 
+                                id="copyBtn"
+                                class="copy-btn text-white w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center no-select"
+                                title="کپی کردن آیدی"
+                            >
+                                <i class="fas fa-copy text-base sm:text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <p class="text-gray-700 text-center font-medium text-sm sm:text-base" id="studentName"></p>
+                        
+                        <!-- Notes Section -->
+                        <div class="mt-3 sm:mt-4 bg-purple-50 rounded-lg sm:rounded-xl p-3 sm:p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-purple-800 text-xs sm:text-sm">
+                                    <i class="fas fa-sticky-note ml-1"></i>
+                                    یادداشت‌های من
+                                </h4>
+                                <span class="text-xs text-purple-600" id="notesCount">۰ یادداشت</span>
+                            </div>
+                            
+                            <div class="flex gap-2 mb-2">
+                                <input 
+                                    type="text" 
+                                    id="noteInput" 
+                                    placeholder="یادداشت جدید..." 
+                                    class="flex-1 px-2 sm:px-3 py-2 rounded-lg border border-purple-200 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-right bg-white"
+                                    onkeypress="if(event.key==='Enter') addNote()"
+                                >
+                                <button 
+                                    onclick="addNote()" 
+                                    class="bg-purple-500 text-white px-2 sm:px-3 py-2 rounded-lg hover:bg-purple-600 transition-colors no-select flex-shrink-0"
+                                >
+                                    <i class="fas fa-plus text-xs sm:text-sm"></i>
+                                </button>
+                            </div>
+                            
+                            <div id="notesList" class="space-y-1.5 max-h-24 sm:max-h-32 overflow-y-auto smooth-scroll text-xs sm:text-sm">
+                                <!-- Notes will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="mt-3 sm:mt-4 hidden">
+                    <div class="bg-red-100 border-2 border-red-400 text-red-700 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl text-center text-sm sm:text-base">
+                        <i class="fas fa-exclamation-circle ml-1 sm:ml-2"></i>
+                        محصلی با این نام یافت نشد!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center text-white/80 text-xs sm:text-sm mt-4 sm:mt-6 px-4">
+                <p>نام و تخلص خود را دقیقاً همان‌طور که در سیستم ثبت شده وارد کنید</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Student Database
+        const students = [
+            { id: 'A851', name: 'آرزو عباسی' },
+            { id: 'Y732', name: 'یلدا عریزی' },
+            { id: 'H493', name: 'حسینا حسین' },
+            { id: 'B264', name: 'بی بی حبیبه رحمانی' },
+            { id: 'S915', name: 'صدیقه بابایی' },
+            { id: 'N686', name: 'نسیمه اسدی' },
+            { id: 'M457', name: 'مدینه حنیفی' },
+            { id: 'W128', name: 'وجیه نوری' },
+            { id: 'T839', name: 'طاهره عطایی' },
+            { id: 'H501', name: 'هیله بهادر' },
+            { id: 'S272', name: 'شکریه امیری' },
+            { id: 'M943', name: 'مسکا سکندری' },
+            { id: 'N614', name: 'نجمه بیات' },
+            { id: 'Z385', name: 'زینب قاسمی' },
+            { id: 'M156', name: 'منیژه وردک' },
+            { id: 'S827', name: 'شمله نیازی' },
+            { id: 'N598', name: 'نصیر سلطان ولی' },
+            { id: 'S369', name: 'شمیلا عزیزی' },
+            { id: 'T130', name: 'طیبه علمیار' }
+        ];
+
+        let currentStudent = null;
+
+        // Handle keyboard done button on mobile
+        document.getElementById('lastName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchStudent();
+            }
+        });
+
+        function searchStudent() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const resultSection = document.getElementById('resultSection');
+            const errorMessage = document.getElementById('errorMessage');
+
+            if (!firstName || !lastName) {
+                showError();
+                return;
+            }
+
+            const fullName = `${firstName} ${lastName}`;
+            const student = students.find(s => s.name === fullName);
+
+            if (student) {
+                currentStudent = student;
+                resultSection.classList.remove('hidden');
+                resultSection.classList.add('fade-in');
+                errorMessage.classList.add('hidden');
+                
+                document.getElementById('studentId').textContent = student.id;
+                document.getElementById('studentName').textContent = student.name;
+                
+                // Reset copy button
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.classList.remove('copied');
+                copyBtn.innerHTML = '<i class="fas fa-copy text-base sm:text-xl"></i>';
+                
+                // Scroll to result on mobile
+                setTimeout(() => {
+                    resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+                
+                loadNotes();
+            } else {
+                resultSection.classList.add('hidden');
+                showError();
+            }
+        }
+
+        function showError() {
+            const errorMessage = document.getElementById('errorMessage');
+            const searchBox = document.querySelector('.glass-effect');
+            
+            errorMessage.classList.remove('hidden');
+            searchBox.classList.add('shake');
+            
+            setTimeout(() => {
+                searchBox.classList.remove('shake');
+            }, 400);
+        }
+
+        // Copy ID to clipboard
+        async function copyId() {
+            if (!currentStudent) return;
+            
+            const idText = currentStudent.id;
+            const copyBtn = document.getElementById('copyBtn');
+            
+            try {
+                // Try modern Clipboard API first
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(idText);
+                } else {
+                    // Fallback for older browsers
+                    const textArea = document.createElement("textarea");
+                    textArea.value = idText;
+                    textArea.style.position = "fixed";
+                    textArea.style.left = "-9999px";
+                    textArea.style.top = "0";
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    try {
+                        const successful = document.execCommand('copy');
+                        if (!successful) throw new Error('execCommand failed');
+                    } catch (err) {
+                        console.error('Fallback: Oops, unable to copy', err);
+                        throw err;
+                    } finally {
+                        document.body.removeChild(textArea);
+                    }
+                }
+                
+                // Show success state
+                copyBtn.classList.add('copied');
+                copyBtn.innerHTML = '<i class="fas fa-check text-base sm:text-xl"></i>';
+                
+                // Haptic feedback on mobile
+                if (navigator.vibrate) {
+                    navigator.vibrate(50);
+                }
+                
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.innerHTML = '<i class="fas fa-copy text-base sm:text-xl"></i>';
+                }, 2000);
+                
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+                // Fallback: select text for manual copy
+                const idElement = document.getElementById('studentId');
+                const range = document.createRange();
+                range.selectNode(idElement);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                alert('آیدی انتخاب شد! لطفاً دستی کپی کنید.');
+            }
+        }
+
+        // Notes System
+        function addNote() {
+            if (!currentStudent) return;
+            
+            const input = document.getElementById('noteInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            const notes = getNotes();
+            const note = {
+                id: Date.now(),
+                text: text,
+                date: new Date().toLocaleDateString('fa-AF')
+            };
+            
+            notes.push(note);
+            saveNotes(notes);
+            input.value = '';
+            input.focus();
+            renderNotes();
+        }
+
+        function getNotes() {
+            if (!currentStudent) return [];
+            const key = `notes_${currentStudent.id}`;
+            const stored = localStorage.getItem(key);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveNotes(notes) {
+            if (!currentStudent) return;
+            const key = `notes_${currentStudent.id}`;
+            localStorage.setItem(key, JSON.stringify(notes));
+        }
+
+        function loadNotes() {
+            renderNotes();
+        }
+
+        function renderNotes() {
+            const notes = getNotes();
+            const container = document.getElementById('notesList');
+            const countSpan = document.getElementById('notesCount');
+            
+            countSpan.textContent = `${notes.length} یادداشت`;
+            
+            if (notes.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-2 text-xs">یادداشتی نیست</p>';
+                return;
+            }
+
+            container.innerHTML = notes.map(note => `
+                <div class="bg-white rounded-lg p-2 flex justify-between items-center border border-purple-100">
+                    <span class="text-gray-700 flex-1 text-right break-words">${note.text}</span>
+                    <button onclick="deleteNote(${note.id})" class="text-red-400 hover:text-red-600 mr-2 text-xs flex-shrink-0 p-1">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteNote(noteId) {
+            let notes = getNotes();
+            notes = notes.filter(n => n.id !== noteId);
+            saveNotes(notes);
+            renderNotes();
+        }
+
+        // Clear error on input
+        document.getElementById('firstName').addEventListener('input', () => {
+            document.getElementById('errorMessage').classList.add('hidden');
+        });
+        document.getElementById('lastName').addEventListener('input', () => {
+            document.getElementById('errorMessage').classList.add('hidden');
+        });
+
+        // Prevent zoom on double tap (iOS)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
